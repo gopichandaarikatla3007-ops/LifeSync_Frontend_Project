@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4F46E5">
+  <meta name="description" content="LifeSync — Track your day. Improve your life. Privacy-first, local-first personal productivity workspace.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>LifeSync — Track your day. Improve your life.</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <!-- Security Gate (First-Time Setup & Unlock Screen) -->
+  <section id="security-gate" class="security-gate" aria-label="Vault Security">
+    <div id="security-gate-card" class="security-card">
+      <div class="security-card-brand">
+        <img src="/assets/icons/icon.svg" alt="LifeSync logo" class="brand-logo">
+        <div class="brand-text">
+          <span class="brand-name">LifeSync</span>
+          <span class="brand-tagline">Track your day. Improve your life.</span>
+        </div>
+      </div>
+      <div id="security-gate-content"></div>
+    </div>
+  </section>
+
+  <!-- Main Application Shell -->
+  <div id="app-shell" class="app-shell is-locked">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Main Navigation">
+      <div class="sidebar-brand">
+        <a href="#/dashboard" class="brand-link">
+          <img src="/assets/icons/icon.svg" alt="LifeSync logo" class="brand-logo">
+          <div class="brand-text">
+            <span class="brand-name">LifeSync</span>
+            <span class="brand-tagline">Track your day. Improve your life.</span>
+          </div>
+        </a>
+        <button id="sidebar-close-btn" class="btn btn-ghost btn-icon btn-sm sidebar-close-btn" type="button" aria-label="Close navigation menu">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div>
+          <div class="nav-section-label">Workspace</div>
+          <ul class="nav-list">
+            <li><button class="nav-item-btn" data-route="dashboard" type="button"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></button></li>
+            <li><button class="nav-item-btn" data-route="tasks" type="button"><i data-lucide="check-square"></i><span>My Tasks</span><span class="nav-badge" id="nav-badge-tasks" hidden>0</span></button></li>
+            <li><button class="nav-item-btn" data-route="calendar" type="button"><i data-lucide="calendar"></i><span>Calendar</span></button></li>
+            <li><button class="nav-item-btn" data-route="habits" type="button"><i data-lucide="flame"></i><span>Habits</span></button></li>
+            <li><button class="nav-item-btn" data-route="focus" type="button"><i data-lucide="timer"></i><span>Focus Studio</span></button></li>
+            <li><button class="nav-item-btn" data-route="goals" type="button"><i data-lucide="target"></i><span>Goals</span></button></li>
+            <li><button class="nav-item-btn" data-route="insights" type="button"><i data-lucide="bar-chart-3"></i><span>Insights</span></button></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="nav-section-label">Personal</div>
+          <ul class="nav-list">
+            <li><button class="nav-item-btn" data-route="journal" type="button"><i data-lucide="book-open"></i><span>Daily Journal</span></button></li>
+            <li><button class="nav-item-btn" data-route="profile" type="button"><i data-lucide="user"></i><span>My Profile</span></button></li>
+            <li><button class="nav-item-btn" data-route="privacy" type="button"><i data-lucide="shield-check"></i><span>Privacy &amp; Security</span></button></li>
+            <li><button class="nav-item-btn" data-route="settings" type="button"><i data-lucide="settings"></i><span>Settings</span></button></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="security-pill" title="AES-256-GCM Encrypted Local Vault">
+          <i data-lucide="lock"></i>
+          <span>Local Encrypted Vault</span>
+        </div>
+        <button id="sidebar-lock-btn" class="btn btn-secondary btn-sm" type="button" style="width: 100%;">
+          <i data-lucide="log-out"></i>
+          <span>Lock Vault</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="btn btn-ghost btn-icon mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="page-header-info">
+            <h1 id="page-title" class="page-title">Dashboard</h1>
+            <p id="page-subtitle" class="page-subtitle">Your daily command center</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="topbar-theme-btn" class="btn btn-ghost btn-icon" type="button" aria-label="Toggle theme" title="Toggle theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <button id="topbar-lock-btn" class="btn btn-ghost btn-icon" type="button" aria-label="Lock LifeSync" title="Lock Vault">
+            <i data-lucide="lock"></i>
+          </button>
+          <button id="topbar-quick-task-btn" class="btn btn-primary btn-sm" type="button">
+            <i data-lucide="plus"></i>
+            <span class="btn-label">New Task</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content" tabindex="-1">
+        <div id="view-container" class="view-container"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Reusable Accessible Modal -->
+  <div id="modal-overlay" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-dialog" class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Dialog</h2>
+        <button id="modal-close-btn" class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Close dialog">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- External Libraries (CDN, pinned versions, no build system) -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/date-fns@3.6.0/cdn.min.js" defer></script>
+
+  <!-- Application Entry Point -->
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
